@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>보유 주식 대시보드</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <h1>보유 주식 대시보드</h1>
+      <p class="sub" id="metaLine">데이터를 불러오는 중…</p>
+    </div>
+    <button id="reloadBtn" type="button">새로고침</button>
+  </div>
+</header>
+
+<main>
+  <section class="cards" id="summaryCards"></section>
+
+  <section class="filters">
+    <div class="chip-group" id="marketFilter">
+      <button type="button" data-market="all" class="chip active">전체</button>
+      <button type="button" data-market="domestic" class="chip">국내주식</button>
+      <button type="button" data-market="foreign" class="chip">해외주식</button>
+    </div>
+    <div class="chip-group" id="ownerFilter">
+      <button type="button" data-owner="all" class="chip active">보유자 전체</button>
+      <button type="button" data-owner="self" class="chip">본인</button>
+      <button type="button" data-owner="spouse" class="chip">배우자</button>
+      <button type="button" data-owner="child" class="chip">자녀</button>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" data-tab="summary" class="tab active">요약</button>
+    <button type="button" data-tab="profit" class="tab">수익</button>
+    <button type="button" data-tab="tax" class="tab">세금</button>
+    <button type="button" data-tab="dividend" class="tab">배당</button>
+    <button type="button" data-tab="trend" class="tab">추이</button>
+    <button type="button" data-tab="weight" class="tab">비중</button>
+  </nav>
+
+  <section class="panel active" id="panel-summary"></section>
+  <section class="panel" id="panel-profit"></section>
+  <section class="panel" id="panel-tax"></section>
+  <section class="panel" id="panel-dividend"></section>
+  <section class="panel" id="panel-trend"></section>
+  <section class="panel" id="panel-weight"></section>
+
+  <p class="note" id="footnote"></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
